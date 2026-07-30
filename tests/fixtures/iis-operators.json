@@ -1,0 +1,9 @@
+{
+  "fixture": true,
+  "accounts": [
+    {
+      "userName": "turgay.baharatli",
+      "scope": "iis-audit"
+    }
+  ]
+}
