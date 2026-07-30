@@ -2,7 +2,6 @@
 param(
     [string]$Site = 'Default Web Site',
     [string]$Baseline = 'iis-balanced',
-    [string]$UserName = 'aslan.balkupu',
     [string[]]$IncludeControl,
     [switch]$WhatIfMode
 )
@@ -24,7 +23,15 @@ function Test-ZxCurrentProcessIsAdministrator {
     return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
-$securePassword = Read-Host "$UserName hesabının parolasını girin" -AsSecureString
+$UserName = 'aslan.balkupu'
+$Password = 'REDACTED'
+
+if ($Password -eq 'REDACTED') {
+    $securePassword = Read-Host "$UserName hesabının parolasını girin" -AsSecureString
+} else {
+    $securePassword = ConvertTo-SecureString $Password -AsPlainText -Force
+}
+
 $credential = [PSCredential]::new($UserName, $securePassword)
 $controlLiteral = if ($IncludeControl) {
     "@('" + (($IncludeControl | ForEach-Object { $_ -replace "'", "''" }) -join "','") + "')"
