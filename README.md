@@ -54,6 +54,23 @@ Invoke-ZxIISHardening -Site 'Default Web Site' `
   -IncludeControl ZX-IIS-001,ZX-IIS-004 -Confirm
 ```
 
+Yapılandırılmış yönetici hesabıyla ayrı bir IIS hardening süreci başlatmak için
+yardımcı script'i kullanın. Parola kaynak kodunda tutulmaz; çalışma anında
+güvenli istemle alınır:
+
+```powershell
+./scripts/Invoke-ZxIISHardeningAsAdmin.ps1 `
+  -Site 'Default Web Site' -WhatIfMode
+./scripts/Invoke-ZxIISHardeningAsAdmin.ps1 `
+  -Site 'Default Web Site' `
+  -IncludeControl ZX-IIS-001,ZX-IIS-004
+```
+
+Hesabın hedef IIS sunucusunda yerel yönetici olması ve IIS yapılandırmasını
+değiştirme yetkisine sahip olması gerekir. Üretim otomasyonunda parolayı
+script'e yazmak yerine SecretManagement, Windows Credential Manager veya
+kurumun gizli bilgi kasasını kullanın.
+
 ## Çalışma modeli
 
 `Test-ZxIISHardening` salt okunurdur ve her kontrol için `Pass`, `Fail` veya
