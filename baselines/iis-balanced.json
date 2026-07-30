@@ -1,0 +1,13 @@
+{
+ "name":"Zemporix IIS Dengeli Baseline","version":"1.0.0",
+ "controls":[
+  {"id":"ZX-IIS-001","title":"Dizin listeleme kapalı","severity":"High","type":"Configuration","scope":"Site","filter":"system.webServer/directoryBrowse","name":"enabled","expected":false,"remediable":true},
+  {"id":"ZX-IIS-002","title":"Ayrıntılı hata yerelde","severity":"Medium","type":"Configuration","scope":"Site","filter":"system.webServer/httpErrors","name":"errorMode","expected":"DetailedLocalOnly","remediable":true},
+  {"id":"ZX-IIS-003","title":"Sunucu başlığı kaldırılmış","severity":"Medium","type":"Configuration","scope":"Server","filter":"system.webServer/security/requestFiltering","name":"removeServerHeader","expected":true,"remediable":true},
+  {"id":"ZX-IIS-004","title":"İstek filtreleme çift kaçışı reddeder","severity":"High","type":"Configuration","scope":"Site","filter":"system.webServer/security/requestFiltering","name":"allowDoubleEscaping","expected":false,"remediable":true},
+  {"id":"ZX-IIS-005","title":"WebDAV kapalı","severity":"High","type":"Configuration","scope":"Site","filter":"system.webServer/webdav/authoring","name":"enabled","expected":false,"remediable":true},
+  {"id":"ZX-IIS-006","title":"X-Content-Type-Options başlığı var","severity":"Medium","type":"HeaderPresent","scope":"Site","header":"X-Content-Type-Options","value":"nosniff","expected":true,"remediable":true},
+  {"id":"ZX-IIS-007","title":"Referrer-Policy başlığı var","severity":"Low","type":"HeaderPresent","scope":"Site","header":"Referrer-Policy","value":"strict-origin-when-cross-origin","expected":true,"remediable":true},
+  {"id":"ZX-IIS-008","title":"HTTPS binding mevcut","severity":"Critical","type":"HttpsBinding","scope":"Site","expected":true,"remediable":false}
+ ]
+}
